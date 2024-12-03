@@ -16,8 +16,9 @@ impacter le dépôt original.
 Pour créer un fork, clique sur le bouton "Fork" en haut à droite de la
 [page du dépôt](https://github.com/MAXOUXAX/Isabelle)
 
-> [!NOTE] Pour en savoir plus, consultez la
-> [documentation GitHub](https://docs.github.com/fr/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo)
+<!-- prettier-ignore -->
+> [!NOTE]
+> Pour en savoir plus, consultez la [documentation GitHub](https://docs.github.com/fr/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo)
 
 # 2. 🤖 Créer une application Discord
 
