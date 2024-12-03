@@ -27,12 +27,18 @@ d'un BOT associé à cette application. Pour créer ces deux choses:
 1. Allez sur le
    [Portail des développeurs Discord](https://discord.com/developers/applications).
 2. Cliquez sur "New Application" et suivez les instructions.
-3. Dans l'onglet "Bot", cliquez sur "Add Bot" et suivez les instructions.
-4. Dans l'onglet "Installation", assurez vous d'avoir coché la case "Guild
-   Install", et dans l'encart "Install Link" juste en dessous, copiez le lien
-   d'invitation (https://discord.com/oauth2/authorize?client_id=[votre ID])
+3. Dans l'onglet "Installation", assurez vous d'avoir coché la case "Guild
+   Install", décoché la case "User Install", et dans l'encart "Default Install
+   Settings", assurez vous de choisir comme scope "application.commands" et
+   "bot", et dans permissions, activez la permission "Administrator", de façon à
+   ce que le bot ait tous les droits sur le serveur (pour les besoins de
+   développement)
+4. Dans l'encart "Install Link" juste en dessous, copiez le lien d'invitation
+   (https://discord.com/oauth2/authorize?client_id=[votre ID])
 5. Ouvrez ce lien dans un nouvel onglet, et ajoutez le BOT à votre serveur de
    développement privé (vous pouvez créer un serveur pour l'occasion)
+6. Dans l'onglet "Bot", activez les intents "Presence Intent", "Server Members
+   Intent" et "Message Content Intent"
 
 # 3. 🔧 Définir les variables d'environnement
 
