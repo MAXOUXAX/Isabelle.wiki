@@ -187,28 +187,28 @@ flowchart TD
   %% Sous-graphes (phases)
   %% =========================
   subgraph BOOT[Phase 1 · Bootstrap]
-    A([Process start]) --> B[Chargement env & config]
+    A[Process start] --> B[Chargement env & config]
     B --> C[Création Client Discord]
     C --> D[Instanciation MODULES]
-    D --> E[init() de chaque module]
+    D --> E[init de chaque module]
     E --> F[Enregistrement commandes & interactions]
-    F --> G{Mode d'exécution}
+    F --> G[Mode d'exécution]
     G -->|Dev| H[Déploiement guild]
     G -->|Prod| I[Déploiement global]
-    H --> J[(Bot prêt)]
-    I --> J[(Bot prêt)]
+    H --> J[Bot prêt]
+    I --> J[Bot prêt]
   end
 
   subgraph RUNTIME[Phase 2 · Runtime]
     J --> K[Événements Discord]
-    K --> L{Type ?}
-    L -->|Slash command| M[CommandManager → findByName()]
-    L -->|Component (bouton, menu)| N[InteractionManager → handler]
+    K --> L[Type ?]
+    L -->|Slash command| M[CommandManager → findByName]
+    L -->|Component bouton/menu| N[InteractionManager → handler]
     M --> O[Exécution logique commande]
     N --> O[Exécution logique interaction]
-    O --> P{Succès ?}
-    P -->|Oui| Q[[Réponse utilisateur]]
-    P -->|Non| R[[Reply / FollowUp erreur éphémère]]
+    O --> P[Succès ?]
+    P -->|Oui| Q[Réponse utilisateur]
+    P -->|Non| R[Reply / FollowUp erreur éphémère]
   end
 
   %% =========================
