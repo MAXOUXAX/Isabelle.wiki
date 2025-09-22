@@ -182,21 +182,47 @@ Conseils :
 ## 11. 🔍 Résumé du flux d'exécution
 
 ```mermaid
-graph TD
-  A[Démarrage process] --> B[Chargement env + config]
-  B --> C[Création client Discord]
-  C --> D[Création liste MODULES]
-  D --> E[init() de chaque module]
-  E --> F[Enregistrement commandes + interactions]
-  F --> G{Mode ?}
-  G -->|Dev| H[Déploiement guild]
-  G -->|Prod| I[Déploiement global]
-  H --> J[Bot prêt]
-  I --> J[Bot prêt]
-  J --> K[Événements Discord]
-  K --> L{Type interaction}
-  L -->|Slash| M[CommandManager]
-  L -->|Component| N[InteractionManager]
-  M --> O[Réponse utilisateur]
-  N --> O[Réponse utilisateur]
+flowchart TD
+  %% =========================
+  %% Sous-graphes (phases)
+  %% =========================
+  subgraph BOOT[Phase 1 · Bootstrap]
+    A([Process start]) --> B[Chargement env & config]
+    B --> C[Création Client Discord]
+    C --> D[Instanciation MODULES]
+    D --> E[init() de chaque module]
+    E --> F[Enregistrement commandes & interactions]
+    F --> G{Mode d'exécution}
+    G -->|Dev| H[Déploiement guild]
+    G -->|Prod| I[Déploiement global]
+    H --> J[(Bot prêt)]
+    I --> J[(Bot prêt)]
+  end
+
+  subgraph RUNTIME[Phase 2 · Runtime]
+    J --> K[Événements Discord]
+    K --> L{Type ?}
+    L -->|Slash command| M[CommandManager → findByName()]
+    L -->|Component (bouton, menu)| N[InteractionManager → handler]
+    M --> O[Exécution logique commande]
+    N --> O[Exécution logique interaction]
+    O --> P{Succès ?}
+    P -->|Oui| Q[[Réponse utilisateur]]
+    P -->|Non| R[[Reply / FollowUp erreur éphémère]]
+  end
+
+  %% =========================
+  %% Styles & classes
+  %% =========================
+  classDef phase fill:#0d6efd22,stroke:#0d6efd,stroke-width:1px,color:#0b2e4e;
+  classDef action fill:#6f42c122,stroke:#6f42c1,stroke-width:1px;
+  classDef decision fill:#ffc10722,stroke:#ffc107,stroke-width:1px;
+  classDef terminal fill:#19875422,stroke:#198754,stroke-width:2px,font-weight:bold;
+  classDef error fill:#dc354522,stroke:#dc3545,stroke-width:1px,color:#58151c;
+
+  class A,J,Q terminal;
+  class G,L,P decision;
+  class B,C,D,E,F,H,I,K,M,N,O action;
+  class R error;
+  class BOOT,RUNTIME phase;
 ```
