@@ -228,5 +228,3 @@ await db.delete(automaticResponses).where(eq(automaticResponses.id, 42));
 - Migrations : <https://orm.drizzle.team/docs/migrations>
 - Requêtes : <https://orm.drizzle.team/docs/category/queries>
 - Studio : <https://orm.drizzle.team/docs/studio>
-
-→ Retour : [[Home]] | Contribution : [[Contribuer]]
