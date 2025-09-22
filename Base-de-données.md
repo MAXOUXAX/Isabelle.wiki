@@ -1,5 +1,3 @@
-# Base de données
-
 La base de données d'Isabelle repose sur **SQLite** et l'ORM **Drizzle**.
 
 Elle sert aujourd'hui principalement à stocker des configurations par serveur
