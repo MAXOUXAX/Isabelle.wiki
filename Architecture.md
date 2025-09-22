@@ -182,18 +182,21 @@ Conseils :
 ## 11. 🔍 Résumé du flux d'exécution
 
 ```mermaid
-flowchart TD
-    A[Start process] --> B[Chargement env + config]
-    B --> C[Création client Discord]
-    C --> D[Instantiation MODULES]
-    D --> E[Loop: module.init()]
-    E --> F[Register commandes & interactions]
-    F --> G[Déploiement commandes (dev/prod)]
-    G --> H[Ready ✅]
-    H --> I[Événements Discord]
-    I --> J{Type ?}
-    J -->|Slash| K[CommandManager.execute]
-    J -->|Component| L[InteractionManager.handle]
-    K --> M[Réponse utilisateur]
-    L --> M
+graph TD
+  A[Démarrage process] --> B[Chargement env + config]
+  B --> C[Création client Discord]
+  C --> D[Création liste MODULES]
+  D --> E[init() de chaque module]
+  E --> F[Enregistrement commandes + interactions]
+  F --> G{Mode ?}
+  G -->|Dev| H[Déploiement guild]
+  G -->|Prod| I[Déploiement global]
+  H --> J[Bot prêt]
+  I --> J[Bot prêt]
+  J --> K[Événements Discord]
+  K --> L{Type interaction}
+  L -->|Slash| M[CommandManager]
+  L -->|Component| N[InteractionManager]
+  M --> O[Réponse utilisateur]
+  N --> O[Réponse utilisateur]
 ```
