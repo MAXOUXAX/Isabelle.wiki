@@ -129,8 +129,8 @@ export const db = drizzle(process.env.DB_FILE_NAME, { schema });
 Tu peux importer `db` partout où nécessaire :
 
 ```ts
-import { db } from "@/db";
-import { automaticResponses } from "@/db/schema";
+import { db } from "@/db/index.js";
+import { automaticResponses } from "@/db/schema.js";
 ```
 
 Si `DB_FILE_NAME` n'est pas défini, une erreur est levée au démarrage → vérifier
